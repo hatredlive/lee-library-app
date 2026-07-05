@@ -1,0 +1,60 @@
+ 251:                     disabled={book.stock === 0 || borrowMutation.isPending}
+ 252:                     className="h-[48px] w-[200px] rounded-full bg-[#1C65DA] text-[16px] font-bold text-white transition hover:bg-[#1550B5] disabled:cursor-not-allowed disabled:opacity-50"
+ 253:                   >
+ 254:                     {borrowMutation.isPending ? 'Borrowing...' : 'Borrow Book'}
+ 255:                   </button>
+ 256:                 </div>
+ 257:               </div>
+ 258:             </div>
+ 259:           </div>
+ 260: 
+ 261:           <div className="mt-12 border-t border-b border-[#D5D7DA] pt-[64px] pb-[64px]">
+ 262:             <div className="flex flex-col gap-6">
+ 263:               <div className="flex flex-col gap-4">
+ 264:                 <h2 className="text-[36px] font-bold leading-[44px] text-[#0A0D12]">Review</h2>
+ 265:                 <div className="flex items-center gap-4 text-[20px] font-bold leading-[34px] text-[#0A0D12]">
+ 266:                   <img src={StarIcon} alt="Rating" className="h-[34px] w-[34px] object-contain" />
+ 267:                   <span>
+ 268:                     {averageRating.toFixed(1)} ({reviews.length} ulasan)
+ 269:                   </span>
+ 270:                 </div>
+ 271:               </div>
+ 272: 
+ 273:               <div className="grid gap-5 lg:grid-cols-2">
+ 274:                 {displayedReviews.map((review) => (
+ 275:                   <ReviewCard key={review.id} review={review} />
+ 276:                 ))}
+ 277:               </div>
+ 278: 
+ 279:             {hasMoreReviews && (
+ 280:               <div className="flex justify-center pt-4">
+ 281:                 <button
+ 282:                   type="button"
+ 283:                   onClick={() =>
+ 284:                     setVisibleReviewCount((current) => Math.min(current + 4, reviews.length))
+ 285:                   }
+ 286:                   className="h-[48px] w-[200px] rounded-full border border-[#D5D7DA] bg-white text-[16px] font-bold text-[#0A0D12] transition hover:bg-[#F8FAFF]"
+ 287:                 >
+ 288:                   Load More
+ 289:                 </button>
+ 290:               </div>
+ 291:             )}
+ 292:           </div>
+ 293:         </div>
+ 294:       </div>
+ 295: 
+ 296:       <div className="mt-[128px] mx-auto w-full max-w-[1200px] px-4">
+ 297:         <div className="flex flex-col gap-[40px]">
+ 298:           <div>
+ 299:             <h2 className="text-[36px] font-bold leading-[44px] text-[#0A0D12]">Related Books</h2>
+ 300:           </div>
+ 301:           <div className="grid justify-center gap-[20px] sm:grid-cols-2 xl:grid-cols-3">
+ 302:             {relatedBooks.map((relatedBook) => (
+ 303:               <BookCard
+ 304:                 key={relatedBook.id}
+ 305:                 book={relatedBook}
+ 306:                 onClick={() => navigate(`/books/${relatedBook.id}`)}
+ 307:               />
+ 308:             ))}
+ 309:           </div>
+ 310:         </div>

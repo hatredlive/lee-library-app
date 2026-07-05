@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Red+Hat+Display:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  /* default color tokens used by tailwind.config (hsl(var(--...))) */
+  --background: 210 20% 98%;
+  --foreground: 220 10% 8%;
+  --primary: 217 79% 44%;
+  --primary-foreground: 0 0% 100%;
+  --border: 220 20% 92%;
+  --muted: 220 8% 84%;
+  --card: 0 0% 100%;
+  --popover: 0 0% 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family:
+    'Red Hat Display',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    'Roboto',
+    'Oxygen',
+    'Ubuntu',
+    'Cantarell',
+    'Fira Sans',
+    'Droid Sans',
+    'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+
+@keyframes toast-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-toast-enter {
+  animation: toast-enter 0.25s ease-out;
+}
+
+.seamless-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(60, 60, 67, 0.35) transparent;
+  -ms-overflow-style: none;
+}
+
+.seamless-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.seamless-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.seamless-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(60, 60, 67, 0.35);
+  border-radius: 999px;
+}
+
+.seamless-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(60, 60, 67, 0.5);
+}

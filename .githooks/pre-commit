@@ -1,0 +1,21 @@
+#!/bin/sh
+# pre-commit hook to prevent committing .js/.jsx files into src
+# runs the npm script check:no-js and aborts commit if it fails
+
+echo "Running pre-commit JS check..."
+
+# run the script using node directly if npm isn't available in this environment
+if command -v npm >/dev/null 2>&1; then
+  npm run check:no-js --silent
+  status=$?
+else
+  node "$(dirname "$0")/../scripts/check-no-js.cjs"
+  status=$?
+fi
+
+if [ "$status" -ne 0 ]; then
+  echo "Pre-commit check failed: remove .js/.jsx files from src before committing."
+  exit 1
+fi
+
+exit 0
